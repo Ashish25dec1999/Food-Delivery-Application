@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Delicious Food Delivered Fast</title>
+    <meta name="description"
+        content="Order food online from the best restaurants near you. Fast delivery, great prices!">
+
+    <!-- Bootstrap CSS (used for carousel) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font for clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="#" class="logo">
+                🍔 <span>Food</span>Express
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- Cart Button -->
+            <div class="nav-right">
+                <button class="cart-btn" id="cartToggleBtn" onclick="toggleCart()">
+                    🛒 Cart <span id="cartCount">0</span>
+                </button>
+
+                <!-- Hamburger Menu for Mobile -->
+                <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO CAROUSEL (Bootstrap) ===================== -->
+    <section id="home">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+
+            <!-- Carousel Indicators (the dots at bottom) -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <!-- Carousel Slides -->
+            <div class="carousel-inner">
+
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="carousel-slide slide-1">
+                        <div class="carousel-content">
+                            <h1>Craving Something Delicious?</h1>
+                            <p>Order from 100+ restaurants and get food delivered in 30 minutes!</p>
+                            <a href="#restaurants" class="carousel-cta">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="carousel-slide slide-2">
+                        <div class="carousel-content">
+                            <h1>50% OFF on Your First Order!</h1>
+                            <p>Use code WELCOME50 at checkout and enjoy amazing discounts.</p>
+                            <a href="#restaurants" class="carousel-cta">Grab the Deal</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="carousel-slide slide-3">
+                        <div class="carousel-content">
+                            <h1>Fresh & Healthy Meals</h1>
+                            <p>Eat healthy without cooking. Choose from our curated healthy menu.</p>
+                            <a href="#restaurants" class="carousel-cta">Explore Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Navigation Arrows -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================== FOOD CATEGORIES ===================== -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">What are you craving?</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterRestaurants('all')">
+                    <span class="category-icon">🍽️</span>
+                    <p>All</p>
+                </div>
+                <div class="category-card" onclick="filterRestaurants('indian')">
+                    <span class="category-icon">🍛</span>
+                    <p>Indian</p>
+                </div>
+                <div class="category-card" onclick="filterRestaurants('pizza')">
+                    <span class="category-icon">🍕</span>
+                    <p>Pizza</p>
+                </div>
+                <div class="category-card" onclick="filterRestaurants('chinese')">
+                    <span class="category-icon">🥡</span>
+                    <p>Chinese</p>
+                </div>
+                <div class="category-card" onclick="filterRestaurants('burger')">
+                    <span class="category-icon">🍔</span>
+                    <p>Burgers</p>
+                </div>
+                <div class="category-card" onclick="filterRestaurants('healthy')">
+                    <span class="category-icon">🥗</span>
+                    <p>Healthy</p>
+                </div>
+                <div class="category-card" onclick="filterRestaurants('dessert')">
+                    <span class="category-icon">🍰</span>
+                    <p>Desserts</p>
+                </div>
+                <div class="category-card" onclick="filterRestaurants('japanese')">
+                    <span class="category-icon">🍣</span>
+                    <p>Japanese</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== RESTAURANTS SECTION ===================== -->
+    <section class="restaurants" id="restaurants">
+        <div class="container">
+            <h2 class="section-title">Popular Restaurants Near You</h2>
+
+            <!-- Restaurant cards will be inserted here by JavaScript -->
+            <div class="restaurant-grid" id="restaurantGrid">
+                <!-- Cards are generated dynamically via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CART SIDEBAR ===================== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+        </div>
+
+        <!-- Cart items will be inserted here by JavaScript -->
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart-msg" id="emptyCartMsg">Your cart is empty. Add some tasty food!</p>
+        </div>
+
+        <!-- Cart Total -->
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- ===================== SERVICES SECTION ===================== -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Why Choose FoodExpress?</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🚀</span>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your food delivered within 30 minutes. We value your time!</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">✅</span>
+                    <h3>Quality Food</h3>
+                    <p>We partner only with top-rated restaurants to ensure premium quality.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">💰</span>
+                    <h3>Best Prices</h3>
+                    <p>Enjoy great discounts and daily offers on your favorite meals.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">📱</span>
+                    <h3>Easy Ordering</h3>
+                    <p>Simple and smooth ordering experience. Just a few clicks away!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- About Column -->
+                <div class="footer-col">
+                    <h4>🍔 FoodExpress</h4>
+                    <p>Your favorite food, delivered fast. We connect you with the best local restaurants for a
+                        delightful dining experience at home.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#restaurants">Restaurants</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-col">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">Food Delivery</a></li>
+                        <li><a href="#">Table Reservation</a></li>
+                        <li><a href="#">Catering Service</a></li>
+                        <li><a href="#">Corporate Orders</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📍 123 Food Street, Bangalore</li>
+                        <li>📞 +91 98765 43210</li>
+                        <li>📧 support@foodexpress.com</li>
+                        <li>⏰ Mon - Sun: 9AM - 11PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 FoodExpress. All Rights Reserved. | Made with ❤️ in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS (ONLY for carousel functionality) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Our custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
